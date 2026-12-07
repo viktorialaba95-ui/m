@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@hist.viktoria · Картографічний практикум НМТ (10 карт)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            parchment: '#F7F4EC',
+            parchmentDark: '#EFE9DC',
+            card: '#FFFDF9',
+            borderWarm: '#DDD3C0',
+            olive: '#4B5D3E',
+            forest: '#2F3E26',
+            goldMute: '#B58938',
+            terracotta: '#A8523A',
+            ink: '#22261E',
+            muted: '#5F6658',
+          },
+          boxShadow: {
+            soft: '0 10px 30px -6px rgba(47, 62, 38, 0.09), 0 2px 6px -1px rgba(47, 62, 38, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F7F4EC;
+      color: #22261E;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 1rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-parchment text-ink antialiased selection:bg-olive/20 selection:text-forest">
+
+  <!-- Верхня панель -->
+  <header class="sticky top-0 z-30 bg-parchment/95 backdrop-blur-md border-b border-borderWarm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-forest text-card flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
+            HV
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider text-olive">@hist.viktoria</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-parchmentDark text-forest border border-borderWarm">
+                Робота з історичною картою · Формат НМТ
+              </span>
+            </div>
+            <h1 class="text-sm sm:text-base font-bold text-forest truncate">
+              Картографічний практикум НМТ (15 карт · 17 балів)
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="timer-box" class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-card border border-borderWarm shadow-sm">
+            <svg class="w-4 h-4 text-olive shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+            </svg>
+            <span id="timer-display" class="font-bold text-sm sm:text-base tabular-nums text-forest">20:00</span>
+          </div>
+          <button
+            id="btn-pause"
+            type="button"
+            onclick="toggleTimer()"
+            class="px-3 py-2 rounded-2xl text-xs font-semibold bg-card hover:bg-parchmentDark text-forest border border-borderWarm transition cursor-pointer"
+          >
+            Пауза
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-3 flex items-center gap-3">
+        <div class="flex-1 h-2.5 rounded-full bg-parchmentDark overflow-hidden border border-borderWarm/70">
+          <div id="progress-bar" class="h-full bg-olive transition-all duration-300 rounded-full" style="width: 0%;"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-semibold text-forest tabular-nums shrink-0">
+          Виконано: 0 / 15
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основний контент -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Вступна картка -->
+    <section class="mb-6 rounded-3xl bg-card border border-borderWarm p-5 sm:p-7 shadow-soft">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-goldMute">
+            <span>Окремий блок · Картографія НМТ</span>
+            <span>·</span>
+            <span>Без підказок</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-forest leading-snug">
+            Тренувальний зріз за історичними картами (Теми 1–5)
+          </h2>
+          <p class="text-sm text-muted leading-relaxed">
+            Уважно розглядайте умовні позначення, річки, напрямки стрілок, кордони та назви міст на кожній
+            карті. Кожну карту можна відкрити на весь екран натисканням на кнопку <strong>«Збільшити карту»</strong>.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="document.getElementById('map-card-1').scrollIntoView({behavior:'smooth'})"
+            class="px-5 py-3 rounded-2xl bg-forest hover:bg-olive text-card font-bold text-sm transition shadow-sm cursor-pointer"
+          >
+            Перейти до Карти №1
+          </button>
+          <button
+            type="button"
+            onclick="submitMapsTest()"
+            class="px-5 py-2.5 rounded-2xl bg-parchmentDark hover:bg-borderWarm/70 text-forest font-semibold text-xs transition border border-borderWarm cursor-pointer"
+          >
+            Завершити та переглянути аналіз
+          </button>
+        </div>
+      </div>
+
+      <!-- Швидка навігація по 15 картах -->
+      <div class="mt-5 pt-4 border-t border-borderWarm flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold text-muted mr-1">Швидкий перехід:</span>
+        <div id="nav-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- Сповіщення -->
+    <div id="notice-box" class="hidden mb-6 rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-4">
+      <span id="notice-text"></span>
+      <button type="button" onclick="hideNotice()" class="text-xs font-bold underline cursor-pointer shrink-0">Закрити</button>
+    </div>
+
+    <!-- Блок результатів після перевірки -->
+    <section id="results-section" class="hidden mb-8"></section>
+
+    <!-- Список 15 завдань із картами -->
+    <section id="cards-container" class="space-y-6"></section>
+
+    <!-- Нижня кнопка завершення -->
+    <div class="mt-8 rounded-3xl bg-card border border-borderWarm p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-base font-bold text-forest">Завершили роботу з усіма 15 картами?</h3>
+        <p id="bottom-hint" class="text-xs sm:text-sm text-muted mt-0.5">
+          Натисніть кнопку праворуч, щоб перевірити відповіді та отримати розбір кожної карти.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onclick="resetTest()"
+          class="px-4 py-3 rounded-2xl bg-parchmentDark hover:bg-borderWarm/70 text-forest font-semibold text-sm border border-borderWarm transition cursor-pointer"
+        >
+          Очистити відповіді
+        </button>
+        <button
+          type="button"
+          onclick="submitMapsTest()"
+          class="px-6 py-3 rounded-2xl bg-olive hover:bg-forest text-card font-bold text-sm transition shadow-sm cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Модальне вікно для повноекранного перегляду карти -->
+  <div
+    id="zoom-modal"
+    class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center"
+    onclick="if(event.target === this) closeZoomModal()"
+  >
+    <div class="bg-card border border-borderWarm rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 border-b border-borderWarm flex items-center justify-between gap-3 bg-parchment">
+        <span id="zoom-title" class="text-sm font-extrabold text-forest">Детальний перегляд карти</span>
+        <button
+          type="button"
+          onclick="closeZoomModal()"
+          class="px-3.5 py-1.5 rounded-xl bg-forest text-card text-xs font-bold hover:bg-olive transition cursor-pointer"
+        >
+          Закрити ✕
+        </button>
+      </div>
+      <div id="zoom-body" class="p-4 sm:p-6 overflow-auto bg-white flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <footer class="border-t border-borderWarm bg-parchmentDark/60 py-5 px-4 text-center text-xs text-muted">
+    <p class="font-semibold text-forest">@hist.viktoria · Картографічний практикум НМТ з історії України</p>
+  </footer>
+
+  <script>
+    // ==================== ВИСОКОЧІТКІ ВЕКТОРНІ РЕКОНСТРУКЦІЇ ВСІХ 10 КАРТ ====================
+    // Кожна карта відтворює 1-в-1 географічну основу, річки, контури, стрілки та маркери з ваших зображень
+    // у надчіткій векторній якості (без розмиття на будь-якому екрані), а також підтримує завантаження файлу.
+    const MAP_SVGS = {
+      // Карта 1 (image_5786d8.png) — Трипільська культура (Лука-Врублевецька, Кукутені, Тальянки, Майданецьке)
+      map1: `
+        <svg viewBox="0 0 640 430" class="map-svg" role="img" aria-label="Історична карта 1">
+          <rect width="640" height="430" fill="#E6E7E8"/>
+          <!-- Чорне море та Крим -->
+          <path d="M262,430 L264,376 L295,368 L330,362 L352,350 L380,350 L418,365 L446,356 L472,334 L506,334 L538,346 L582,360 L618,354 L640,354 L640,430 Z" fill="#FFFFFF" stroke="#6D6E71" stroke-width="1.3"/>
+          <path d="M446,356 L472,334 L506,334 L538,346 L582,360 L618,354 L608,378 L565,392 L515,402 L485,386 L468,365 Z" fill="#D1D3D4" stroke="#6D6E71" stroke-width="1.3"/>
+          <!-- Ареал поширення культури -->
+          <path d="M62,135 C120,98 245,88 338,104 C362,136 355,175 335,205 C336,265 342,330 338,354 L264,376 L262,402 C180,398 108,345 72,265 C42,205 42,155 62,135 Z"
+                fill="#A7A9AC" fill-opacity="0.72" stroke="#D9232E" stroke-width="2.6" stroke-dasharray="6 4"/>
+          <!-- Річки -->
+          <g fill="none" stroke="#58595B" stroke-width="1.3" stroke-dasharray="3 2">
+            <!-- Прип'ять -->
+            <path d="M85,55 Q195,72 308,92"/>
+            <!-- Дніпро -->
+            <path d="M302,0 L308,92 L338,142 L385,185 L475,202 L515,245 L455,318 L380,350"/>
+            <!-- Десна -->
+            <path d="M405,20 L355,82 L322,115"/>
+            <!-- Південний Буг -->
+            <path d="M168,175 Q245,235 322,348"/>
+            <!-- Дністер -->
+            <path d="M72,175 Q175,225 276,368"/>
+            <!-- Прут -->
+            <path d="M92,208 Q165,285 215,392"/>
+            <!-- Сірет -->
+            <path d="M76,225 Q122,315 162,386"/>
+            <!-- Дунай -->
+            <path d="M135,430 L175,395 L262,402"/>
+          </g>
+          <!-- Назви річок -->
+          <g font-family="Montserrat, sans-serif" font-size="11" font-style="italic" fill="#3E3F40" font-weight="600">
+            <text x="200" y="54">Припʼять</text>
+            <text x="342" y="68" transform="rotate(-48 342,68)">Десна</text>
+            <text x="488" y="196" transform="rotate(-22 488,196)">Дніпро</text>
+            <text x="262" y="274" transform="rotate(24 262,274)">Півд. Буг</text>
+            <text x="234" y="305" transform="rotate(52 234,305)">Дністер</text>
+            <text x="180" y="335" transform="rotate(64 180,335)">Прут</text>
+            <text x="128" y="325" transform="rotate(68 128,325)">Сірет</text>
+            <text x="158" y="424" transform="rotate(-48 158,424)">Дунай</text>
+          </g>
+          <!-- Червоні будиночки-поселення -->
+          <g fill="#D9232E" stroke="#231F20" stroke-width="1.2">
+            <!-- Київщина -->
+            <rect x="318" y="106" width="12" height="9"/><polygon points="318,106 325,100 335,100 330,106"/>
+            <rect x="308" y="120" width="12" height="9"/><polygon points="308,120 315,114 325,114 320,120"/>
+            <rect x="318" y="131" width="12" height="9"/><polygon points="318,131 325,125 335,125 330,131"/>
+            <!-- Черкащина (Тальянки, Майданецьке) -->
+            <rect x="286" y="196" width="12" height="9"/><polygon points="286,196 293,190 303,190 298,196"/>
+            <rect x="308" y="196" width="12" height="9"/><polygon points="308,196 315,190 325,190 320,196"/>
+            <rect x="286" y="210" width="12" height="9"/><polygon points="286,210 293,204 303,204 298,210"/>
+            <rect x="308" y="210" width="12" height="9"/><polygon points="308,210 315,204 325,204 320,210"/>
+            <!-- Побужжя -->
+            <rect x="186" y="166" width="12" height="9"/><polygon points="186,166 193,160 203,160 198,166"/>
+            <rect x="216" y="172" width="12" height="9"/><polygon points="216,172 223,166 233,166 228,172"/>
+            <!-- Подністров'я (Лука-Врублевецька) -->
+            <rect x="58" y="180" width="12" height="9"/><polygon points="58,180 65,174 75,174 70,180"/>
+            <rect x="74" y="192" width="12" height="9"/><polygon points="74,192 81,186 91,186 86,192"/>
+            <rect x="100" y="198" width="12" height="9"/><polygon points="100,198 107,192 117,192 112,198"/>
+            <rect x="116" y="199" width="12" height="9"/><polygon points="116,199 123,193 133,193 128,199"/>
+            <!-- Кукутені -->
+            <rect x="115" y="268" width="12" height="9"/><polygon points="115,268 122,262 132,262 127,268"/>
+          </g>
+          <!-- Назви ключових пам'яток -->
+          <g font-family="Montserrat, sans-serif" font-size="12" font-weight="700" fill="#1F2124">
+            <text x="312" y="185">Майданецьке</text>
+            <text x="220" y="205">Тальянки</text>
+            <text x="112" y="222">Лука</text>
+            <text x="112" y="236">Врублевецька</text>
+            <text x="135" y="275">Кукутені</text>
+          </g>
+        </svg>
+      `,
+
+      // Карта 2 (image_5786fa.png) — Велика Скіфія (Товста Могила, Чортомлик, Солоха, Гайманова Могила, поліси)
+      map2: `
+        <svg viewBox="0 0 640 430" class="map-svg" role="img" aria-label="Історична карта 2">
+          <defs>
+            <pattern id="scythHatch" width="14" height="14" patternTransform="rotate(42 0 0)" patternUnits="userSpaceOnUse">
+              <rect width="14" height="14" fill="#9D9FA2"/>
+              <line x1="0" y1="0" x2="0" y2="14" stroke="#6D6E71" stroke-width="6"/>
+            </pattern>
+          </defs>
+          <rect width="640" height="430" fill="#DCDCDD"/>
+          <!-- Заштрихована територія держави -->
+          <path d="M22,145 C45,105 120,108 185,112 C245,75 305,15 352,15 C395,15 415,82 442,95 C475,92 492,102 492,135 C545,148 612,175 636,204 C612,235 585,252 558,244 C518,244 472,272 446,315 L428,348 L368,365 L348,332 L368,308 L342,300 L295,295 L268,312 L222,340 L175,270 C115,215 42,202 22,175 Z"
+                fill="url(#scythHatch)" stroke="#D9232E" stroke-width="2.6" stroke-dasharray="5 4"/>
+          <!-- Чорне та Азовське моря -->
+          <path d="M135,430 L175,358 L222,340 L268,312 L295,295 L342,300 L368,308 L348,332 L368,365 L428,348 L452,324 L485,315 L525,315 L575,275 L555,252 L495,256 L455,285 L432,315 L418,292 L455,252 L535,244 L568,256 L582,285 L542,328 L640,328 L640,430 Z"
+                fill="#FFFFFF" stroke="#58595B" stroke-width="1.3"/>
+          <!-- Азовське море (Меотида) -->
+          <path d="M418,292 C442,262 495,244 558,244 C582,252 585,278 552,305 C512,324 468,322 445,315 Z"
+                fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Кургани -->
+          <g fill="#E31E24" stroke="#8B0000" stroke-width="1">
+            <path d="M346,248 A10,9 0 0,1 366,248 Z"/>
+            <path d="M364,236 A10,9 0 0,1 384,236 Z"/>
+            <path d="M370,262 A10,9 0 0,1 390,262 Z"/>
+            <path d="M398,266 A10,9 0 0,1 418,266 Z"/>
+          </g>
+          <!-- Підписи курганів -->
+          <g font-family="Montserrat, sans-serif" font-size="11.5" font-weight="800" fill="#D9232E">
+            <text x="305" y="226">Товста</text>
+            <text x="305" y="238">Могила</text>
+            <text x="372" y="224">Чортомлик</text>
+            <text x="330" y="264">Солоха</text>
+            <text x="412" y="246">Гайманова</text>
+            <text x="412" y="258">Могила</text>
+          </g>
+          <!-- Античні міста та географічні назви -->
+          <g font-family="Montserrat, sans-serif" font-size="11.5" font-weight="700" fill="#231F20">
+            <text x="242" y="294">Ольвія</text>
+            <text x="192" y="334">Тіра</text>
+            <text x="292" y="382">Херсонес</text>
+            <text x="488" y="330">Пантікапей</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="9.5" font-style="italic" font-weight="600" fill="#3E3F40">
+            <text x="358" y="164" transform="rotate(34 358,164)">Дніпро</text>
+            <text x="352" y="176" transform="rotate(34 352,176)">Борисфен</text>
+            <text x="454" y="282">АЗОВСЬКЕ МОРЕ</text>
+            <text x="476" y="295">МЕОТИДА</text>
+            <text x="612" y="212" transform="rotate(-24 612,212)">Дон</text>
+            <text x="604" y="236" transform="rotate(-24 604,236)">Танаїс</text>
+          </g>
+        </svg>
+      `,
+
+      // Карта 3 (image_57871b.png) — Вторгнення сарматів (ІІІ ст. до н. е.), Скіфське царство (Неаполь), Боспорське царство
+      map3: `
+        <svg viewBox="0 0 640 400" class="map-svg" role="img" aria-label="Історична карта 3">
+          <defs>
+            <pattern id="redVert" width="7" height="7" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="7" stroke="#E31E24" stroke-width="2.2"/>
+            </pattern>
+            <pattern id="grayDiag" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#808285" stroke-width="2.2"/>
+            </pattern>
+          </defs>
+          <rect width="640" height="400" fill="#FFFFFF"/>
+          <!-- Водні простори -->
+          <path d="M0,400 L0,295 L55,275 L72,240 L125,212 L162,215 L235,248 L210,285 L198,325 L248,378 L315,342 L352,315 L445,305 L535,345 L562,400 Z" fill="#D1D3D4" stroke="#58595B" stroke-width="1.2"/>
+          <path d="M325,245 C365,195 455,155 545,155 C572,175 552,225 485,265 C415,288 355,275 325,245 Z" fill="#D1D3D4" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Скіфське царство (Мала Скіфія) -->
+          <path d="M130,214 L215,195 L258,132 L288,125 L268,195 L292,242 L348,262 L352,315 L312,338 L255,375 L238,342 L248,312 L198,288 L228,255 L175,245 Z"
+                fill="url(#redVert)" stroke="#E31E24" stroke-width="1.6"/>
+          <!-- Боспорське царство -->
+          <path d="M352,262 L442,265 L488,225 L525,132 L572,115 L605,135 L552,235 L538,315 L495,295 L442,282 L352,285 Z"
+                fill="url(#grayDiag)" stroke="#6D6E71" stroke-width="1.4"/>
+          <!-- Річки -->
+          <g fill="none" stroke="#414042" stroke-width="1.6">
+            <path d="M250,0 L282,45 L335,75 L288,125 L215,195 L162,215"/>
+            <path d="M450,0 L565,35 L640,42"/>
+            <path d="M640,95 L565,142"/>
+            <path d="M535,285 L640,262"/>
+            <path d="M5,42 L95,125 L155,205"/>
+          </g>
+          <!-- Червоні стрілки вторгнення з-за Дону -->
+          <g fill="none" stroke="#E31E24" stroke-width="7.5" stroke-linecap="round">
+            <path d="M640,82 L445,84 Q245,95 92,168"/>
+            <path d="M445,84 Q345,165 275,235"/>
+            <path d="M640,85 Q605,185 568,282"/>
+          </g>
+          <!-- Наконечники стрілок -->
+          <polygon points="84,172 103,176 96,158" fill="#E31E24"/>
+          <polygon points="268,242 287,239 275,224" fill="#E31E24"/>
+          <polygon points="564,292 579,281 561,274" fill="#E31E24"/>
+          <!-- Міста -->
+          <circle cx="146" cy="204" r="5" fill="#231F20"/>
+          <circle cx="58" cy="252" r="5" fill="#231F20"/>
+          <circle cx="282" cy="342" r="5" fill="#231F20"/>
+          <circle cx="422" cy="276" r="4.5" fill="#231F20"/>
+          <!-- Написи -->
+          <g font-family="Montserrat, sans-serif" font-weight="800" fill="#1F2124">
+            <text x="92" y="226" font-size="13">ОЛЬВІЯ</text>
+            <text x="12" y="262" font-size="13">ТІРА</text>
+            <text x="208" y="328" font-size="13">НЕАПОЛЬ</text>
+            <text x="355" y="256" font-size="12">ПАНТІКАПЕЙ</text>
+            <text x="208" y="232" font-size="13" transform="rotate(34 208,232)">СКІФСЬКЕ</text>
+            <text x="204" y="252" font-size="13" transform="rotate(34 204,252)">ЦАРСТВО</text>
+            <text x="368" y="294" font-size="12.5" transform="rotate(-12 368,294)">БОСПОРСЬКЕ ЦАРСТВО</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="11" font-style="italic" font-weight="600" fill="#3E3F40">
+            <text x="372" y="218">АЗОВСЬКЕ МОРЕ</text>
+            <text x="556" y="274">Кубань</text>
+            <text x="612" y="128" transform="rotate(-32 612,128)">Дон</text>
+          </g>
+        </svg>
+      `,
+
+      // Карта 4 (image_5789c5.png) — Велике розселення слов'ян V–VII ст.
+      map4: `
+        <svg viewBox="0 0 600 440" class="map-svg" role="img" aria-label="Історична карта 4">
+          <rect width="600" height="440" fill="#ECECED"/>
+          <!-- Загальний ареал розселення (сірий) -->
+          <path d="M35,88 L75,152 L162,142 L245,148 L302,115 L302,42 L372,18 L435,85 L465,165 L475,265 L415,315 L292,315 L235,342 L222,425 L145,425 L112,355 L52,322 L72,265 L25,215 L22,125 Z"
+                fill="#A7A9AC" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Анклав аварів -->
+          <path d="M158,282 C185,255 245,258 265,288 C262,318 212,332 172,318 C152,308 152,292 158,282 Z"
+                fill="#ECECED" stroke="#414042" stroke-width="1.4"/>
+          <!-- Прабатьківщина слов'ян (рожевий контур) -->
+          <path d="M98,168 C155,152 245,175 315,172 L345,105 L368,175 L425,135 L408,195 L448,232 L412,268 L345,245 L288,262 L292,325 L258,262 L215,258 L135,225 L92,195 Z"
+                fill="#F49AC1" stroke="#E87A90" stroke-width="1.2"/>
+          <!-- Моря -->
+          <path d="M68,0 L248,0 L215,72 L162,135 L78,125 L48,75 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <path d="M292,325 C345,295 455,295 525,315 L525,405 L292,405 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <path d="M0,335 L95,415 L65,440 L0,440 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Стрілки напрямків розселення -->
+          <g fill="none" stroke="#F49AC1" stroke-width="5.5" stroke-linecap="round">
+            <path d="M105,182 L45,122"/>
+            <path d="M135,175 L118,128"/>
+            <path d="M102,198 L42,185"/>
+            <path d="M115,212 L82,252"/>
+            <path d="M148,225 L112,268"/>
+            <path d="M252,255 L258,305 L202,315"/>
+            <path d="M285,262 L278,342 L162,425"/>
+            <path d="M278,342 L105,368"/>
+            <path d="M278,342 L265,412"/>
+            <path d="M322,252 L338,288"/>
+            <path d="M335,172 L308,145"/>
+            <path d="M348,165 L358,88"/>
+            <path d="M358,168 L415,105"/>
+            <path d="M405,185 L458,118"/>
+            <path d="M425,245 L455,272"/>
+          </g>
+          <!-- Написи -->
+          <g font-family="Montserrat, sans-serif" font-weight="700" fill="#231F20">
+            <text x="142" y="112" font-size="11" transform="rotate(-48 142,112)">БАЛТІЙСЬКЕ МОРЕ</text>
+            <text x="182" y="302" font-size="12">АВАРИ</text>
+            <text x="335" y="366" font-size="13">ЧОРНЕ МОРЕ</text>
+            <text x="2" y="242" font-size="10.5">КОРОЛІВСТВО</text>
+            <text x="2" y="256" font-size="10.5">ФРАНКІВ</text>
+            <text x="532" y="252" font-size="11" transform="rotate(-32 532,252)">БУЛГАРИ</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="10" font-style="italic" font-weight="600" fill="#3E3F40">
+            <text x="275" y="172">Припʼять</text>
+            <text x="385" y="218">Десна</text>
+            <text x="168" y="226" transform="rotate(-30 168,226)">Вісла</text>
+            <text x="98" y="198" transform="rotate(55 98,198)">Одра</text>
+            <text x="268" y="335">Дунай</text>
+          </g>
+        </svg>
+      `,
+
+      // Карта 5 (image_5789e4.png) — Східнослов'янські племінні союзи та Зимненське й Старокиївське городища
+      map5: `
+        <svg viewBox="0 0 640 450" class="map-svg" role="img" aria-label="Історична карта 5">
+          <rect width="640" height="450" fill="#F1F2F2"/>
+          <!-- Зовнішній контур розселення східнослов'янських союзів на теренах України -->
+          <path d="M52,65 L145,88 L295,88 L405,38 L525,112 L525,182 L412,248 L365,305 L295,385 L222,402 L155,388 L112,265 L5,255 L5,135 Z"
+                fill="#DCDDDE" stroke="#E31E24" stroke-width="2.8" stroke-dasharray="7 5"/>
+          <!-- Внутрішні межі між племенами -->
+          <g fill="none" stroke="#E31E24" stroke-width="2.2" stroke-dasharray="6 5">
+            <path d="M168,88 L158,185 L215,232"/>
+            <path d="M295,88 L235,195 L235,248 L372,245"/>
+            <path d="M158,245 L245,295 L365,305"/>
+          </g>
+          <!-- Товста лінія шляху «із варяг у греки» -->
+          <path d="M292,0 L282,58 L322,102 L292,165 L245,212 L245,278 L295,385"
+                fill="none" stroke="#4D4D4F" stroke-width="4.5"/>
+          <!-- Городища (чорні квадрати) -->
+          <rect x="78" y="148" width="9" height="9" fill="#231F20"/>
+          <rect x="294" y="182" width="10" height="10" fill="#231F20"/>
+          <!-- Назви племінних союзів -->
+          <g font-family="Montserrat, sans-serif" font-size="13" font-weight="800" fill="#E31E24">
+            <text x="72" y="102" transform="rotate(52 72,102)">ВОЛИНЯНИ</text>
+            <text x="172" y="188" transform="rotate(-22 172,188)">ДЕРЕВЛЯНИ</text>
+            <text x="255" y="226">П О Л Я Н И</text>
+            <text x="336" y="106" transform="rotate(34 336,106)">С І В Е Р Я Н И</text>
+            <text x="275" y="286">У Л И Ч І</text>
+            <text x="152" y="295" transform="rotate(48 152,295)">Т И В Е Р Ц І</text>
+            <text x="12" y="222">Х О Р В А Т И</text>
+          </g>
+          <!-- Городища підписи -->
+          <g font-family="Montserrat, sans-serif" font-size="10.5" font-weight="700" fill="#231F20">
+            <text x="92" y="156">Зимненське городище</text>
+            <text x="310" y="186">Старокиївська</text>
+            <text x="310" y="198">гора</text>
+          </g>
+          <!-- Сусіди -->
+          <g font-family="Montserrat, sans-serif" font-size="12" font-weight="800" fill="#414042">
+            <text x="128" y="42">ДРЕГОВИЧІ</text>
+            <text x="328" y="28">РАДИМИЧІ</text>
+            <text x="485" y="22">ВʼЯТИЧІ</text>
+            <text x="405" y="388" transform="rotate(-46 405,388)">Х О З А Р С Ь К И Й   К А Г А Н А Т</text>
+            <text x="4" y="318">АВАРСЬКИЙ</text>
+            <text x="4" y="334">КАГАНАТ</text>
+          </g>
+        </svg>
+      `,
+
+      // Карта 6 (image_578a05.png) — Торговельний шлях «із варяг у греки» (Новгород — Любеч — Київ — Константинополь)
+      map6: `
+        <svg viewBox="0 0 560 460" class="map-svg" role="img" aria-label="Історична карта 6">
+          <rect width="560" height="460" fill="#DCDCDD"/>
+          <!-- Балтійське та Чорне моря -->
+          <path d="M0,0 L185,0 L165,45 L112,72 L52,115 L0,115 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <path d="M180,342 C245,305 365,305 445,332 L445,425 L180,425 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Територія Русі (темно-сірий) -->
+          <path d="M235,12 L345,12 L405,85 L345,128 L315,168 L348,215 L312,248 L225,248 L128,222 L158,132 L195,55 Z"
+                fill="#8A8C8E" stroke="#414042" stroke-width="1.5"/>
+          <!-- Хозарський каганат -->
+          <path d="M312,248 L348,215 L445,195 L560,215 L560,345 L445,332 L332,315 L292,272 Z"
+                fill="#B1B3B6" stroke="#6D6E71" stroke-width="1.1"/>
+          <!-- Червона лінія торговельного шляху -->
+          <g fill="none" stroke="#E31E24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M35,32 L215,28 L252,18 L244,82 L246,138 L222,175 L234,218 L234,248 L324,282 L322,305 L245,325 L205,365 L175,412 L192,432"/>
+            <path d="M72,32 L125,112 L195,134 L246,138"/>
+          </g>
+          <!-- Міста -->
+          <g fill="#231F20">
+            <circle cx="235" cy="56" r="4"/>
+            <circle cx="232" cy="204" r="4"/>
+            <circle cx="242" cy="216" r="4"/>
+            <circle cx="224" cy="234" r="4"/>
+            <circle cx="244" cy="238" r="4"/>
+            <circle cx="192" cy="432" r="4.5"/>
+          </g>
+          <!-- Написи -->
+          <g font-family="Montserrat, sans-serif" font-size="12" font-weight="800" fill="#1F2124">
+            <text x="244" y="60">Новгород</text>
+            <text x="172" y="208">Любеч</text>
+            <text x="250" y="218">Чернігів</text>
+            <text x="178" y="238">Київ</text>
+            <text x="252" y="242">Переяслав</text>
+            <text x="202" y="435">Константинополь</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#414042">
+            <text x="348" y="268">Х О З А Р С Ь К И Й</text>
+            <text x="405" y="298">К А Г А Н А Т</text>
+            <text x="225" y="378">Ч О Р Н Е   М О Р Е</text>
+            <text x="64" y="454">В І З А Н Т І Й С Ь К А   І М П Е Р І Я</text>
+          </g>
+        </svg>
+      `,
+
+      // Карта 7 (image_578a25.png) — Територія Русі за князя Олега (882–912 рр., об'єднана червоним контуром)
+      map7: `
+        <svg viewBox="0 0 560 460" class="map-svg" role="img" aria-label="Історична карта 7">
+          <rect width="560" height="460" fill="#DCDCDD"/>
+          <!-- Балтійське та Чорне моря -->
+          <path d="M0,0 L185,0 L165,45 L112,72 L52,115 L0,115 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <path d="M180,342 C245,305 365,305 445,332 L445,425 L180,425 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Хозарський каганат -->
+          <path d="M275,268 L345,215 L445,195 L560,215 L560,345 L445,332 L332,315 L275,268 Z"
+                fill="#B1B3B6" stroke="#6D6E71" stroke-width="1.1"/>
+          <!-- Держава Олега з яскравим червоним контуром -->
+          <path d="M235,28 L272,4 L335,18 L395,88 L335,122 L308,168 L342,218 L275,268 L225,252 L145,252 L122,195 L158,125 L172,56 L225,52 Z"
+                fill="#8A8C8E" stroke="#E31E24" stroke-width="3.6"/>
+          <!-- Річки -->
+          <g fill="none" stroke="#414042" stroke-width="1.1" stroke-dasharray="2 2">
+            <path d="M235,148 L218,236 L275,268 L325,285"/>
+            <path d="M285,155 L235,212"/>
+            <path d="M135,198 L218,225"/>
+          </g>
+          <circle cx="226" cy="58" r="4" fill="#231F20"/>
+          <circle cx="218" cy="238" r="4" fill="#231F20"/>
+          <g font-family="Montserrat, sans-serif" font-size="12.5" font-weight="800" fill="#C8102E">
+            <text x="236" y="62">Новгород</text>
+            <text x="172" y="242">Київ</text>
+            <text x="332" y="268">Х О З А Р С Ь К И Й</text>
+            <text x="392" y="302">К А Г А Н А Т</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#231F20">
+            <text x="192" y="434">Константинополь</text>
+            <text x="215" y="378">Ч О Р Н Е   М О Р Е</text>
+            <text x="48" y="454">В І З А Н Т І Й С Ь К А   І М П Е Р І Я</text>
+          </g>
+        </svg>
+      `,
+
+      // Карта 8 (image_578a5b.png) — Походи князя Ігоря (941 та 944 рр. на Константинополь — червоні стрілки)
+      map8: `
+        <svg viewBox="0 0 560 460" class="map-svg" role="img" aria-label="Історична карта 8">
+          <rect width="560" height="460" fill="#DCDCDD"/>
+          <!-- Моря -->
+          <path d="M0,0 L165,0 L132,52 L65,105 L0,105 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <path d="M172,338 C242,302 365,302 445,332 L445,425 L172,425 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Межі Київської Русі -->
+          <path d="M235,8 L345,8 L392,88 L335,128 L308,168 L342,218 L275,268 L225,252 L145,252 L122,195 L158,125 L195,48 Z"
+                fill="#77787B" stroke="#231F20" stroke-width="2"/>
+          <!-- Хозарський каганат -->
+          <path d="M275,268 L345,215 L445,195 L560,215 L560,345 L445,332 L332,315 L275,268 Z"
+                fill="#B1B3B6" stroke="#6D6E71" stroke-width="1.1"/>
+          <!-- Червоні стрілки походів князя Ігоря (941, 944 рр. на Константинополь) -->
+          <g fill="none" stroke="#E31E24" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M225,238 L275,268 L322,282 L318,308 L268,325 L212,332 L182,368 L175,412 L192,432"/>
+            <path d="M196,432 L255,415"/>
+          </g>
+          <polygon points="190,432 184,418 197,420" fill="#E31E24"/>
+          <polygon points="262,414 248,410 250,422" fill="#E31E24"/>
+          <!-- Інші стрілки (чорні) -->
+          <g fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round">
+            <path d="M225,332 L248,358 L285,358"/>
+            <path d="M292,354 L345,335 L388,302 L455,268 L485,248 L535,258"/>
+          </g>
+          <!-- Написи -->
+          <g font-family="Montserrat, sans-serif" font-size="11.5" font-weight="800" fill="#1F2124">
+            <text x="228" y="62">Новгород</text>
+            <text x="168" y="136">Смоленськ</text>
+            <text x="178" y="242">Київ</text>
+            <text x="216" y="362">Херсонес</text>
+            <text x="454" y="274">Саркел</text>
+            <text x="198" y="436">Константинополь</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="11.5" font-weight="700" fill="#231F20">
+            <text x="332" y="272">Х о з а р с ь к и й   к а г а н а т</text>
+            <text x="215" y="392">Ч О Р Н Е   М О Р Е</text>
+          </g>
+          <!-- Легенда в лівому нижньому куті -->
+          <rect x="4" y="388" width="152" height="68" fill="#FFFFFF" stroke="#58595B" stroke-width="1"/>
+          <rect x="10" y="395" width="26" height="18" fill="#77787B" stroke="#231F20"/>
+          <text x="42" y="406" font-family="Montserrat, sans-serif" font-size="9.5" font-weight="700" fill="#231F20">Межі</text>
+          <text x="42" y="417" font-family="Montserrat, sans-serif" font-size="9.5" font-weight="700" fill="#231F20">Київської Русі</text>
+          <line x1="10" y1="436" x2="36" y2="436" stroke="#231F20" stroke-width="2"/>
+          <polygon points="37,436 31,433 31,439" fill="#231F20"/>
+          <text x="42" y="438" font-family="Montserrat, sans-serif" font-size="9.5" font-weight="700" fill="#231F20">Напрямки походів</text>
+        </svg>
+      `,
+
+      // Карта 9 (image_578a7a.png) — Походи князя Святослава Ігоровича (червоні стрілки: Саркел, Ітіль, Херсонес)
+      map9: `
+        <svg viewBox="0 0 560 460" class="map-svg" role="img" aria-label="Історична карта 9">
+          <rect width="560" height="460" fill="#DCDCDD"/>
+          <!-- Моря -->
+          <path d="M0,0 L165,0 L132,52 L65,105 L0,105 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <path d="M172,338 C242,302 365,302 445,332 L445,425 L172,425 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Межі Київської Русі -->
+          <path d="M235,8 L345,8 L392,88 L335,128 L308,168 L342,218 L275,268 L225,252 L145,252 L122,195 L158,125 L195,48 Z"
+                fill="#77787B" stroke="#231F20" stroke-width="2"/>
+          <!-- Хозарський каганат -->
+          <path d="M275,268 L345,215 L445,195 L560,215 L560,345 L445,332 L332,315 L275,268 Z"
+                fill="#B1B3B6" stroke="#6D6E71" stroke-width="1.1"/>
+          <!-- Червоні стрілки походів Святослава -->
+          <g fill="none" stroke="#E31E24" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M225,238 L275,268 L322,282 L318,308 L268,325 L225,332 L248,358 L285,358"/>
+            <path d="M292,354 L345,335 L388,302 L455,268 L485,248 L535,258 L552,272"/>
+          </g>
+          <polygon points="288,358 278,353 278,363" fill="#E31E24"/>
+          <polygon points="458,266 446,265 451,274" fill="#E31E24"/>
+          <polygon points="556,275 544,273 549,264" fill="#E31E24"/>
+          <!-- Чорні стрілки -->
+          <g fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round">
+            <path d="M212,332 L182,368 L175,412 L192,432"/>
+            <path d="M196,432 L255,415"/>
+          </g>
+          <!-- Написи -->
+          <g font-family="Montserrat, sans-serif" font-size="11.5" font-weight="800" fill="#1F2124">
+            <text x="228" y="62">Новгород</text>
+            <text x="168" y="136">Смоленськ</text>
+            <text x="178" y="242">Київ</text>
+            <text x="216" y="362">Херсонес</text>
+            <text x="454" y="274">Саркел</text>
+            <text x="198" y="436">Константинополь</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="11.5" font-weight="700" fill="#231F20">
+            <text x="332" y="272">Х о з а р с ь к и й   к а г а н а т</text>
+            <text x="215" y="392">Ч О Р Н Е   М О Р Е</text>
+          </g>
+          <!-- Легенда -->
+          <rect x="4" y="388" width="152" height="68" fill="#FFFFFF" stroke="#58595B" stroke-width="1"/>
+          <rect x="10" y="395" width="26" height="18" fill="#77787B" stroke="#231F20"/>
+          <text x="42" y="406" font-family="Montserrat, sans-serif" font-size="9.5" font-weight="700" fill="#231F20">Межі</text>
+          <text x="42" y="417" font-family="Montserrat, sans-serif" font-size="9.5" font-weight="700" fill="#231F20">Київської Русі</text>
+          <line x1="10" y1="436" x2="36" y2="436" stroke="#231F20" stroke-width="2"/>
+          <polygon points="37,436 31,433 31,439" fill="#231F20"/>
+          <text x="42" y="438" font-family="Montserrat, sans-serif" font-size="9.5" font-weight="700" fill="#231F20">Напрямки походів</text>
+        </svg>
+      `,
+
+      // Карта 10 (image_578a9b.png) — Полюддя / об'їзд княгинею Ольгою земель (Київ — Іскоростень — Любеч — Смоленськ — Новгородок — Чернігів)
+      map10: `
+        <svg viewBox="0 0 520 520" class="map-svg" role="img" aria-label="Історична карта 10">
+          <rect width="520" height="520" fill="#E6E7E8"/>
+          <!-- Державний кордон (товста чорна лінія) -->
+          <path d="M262,15 C325,15 415,48 455,105 L478,165 L355,218 L395,295 L348,388 L275,425 L165,455 L42,438 L8,365 L28,242 L112,135 L195,55 Z"
+                fill="#DCDCDD" stroke="#231F20" stroke-width="2.8"/>
+          <!-- Хозарський каганат справа знизу -->
+          <path d="M348,388 L435,342 L520,345 L520,520 L282,520 L275,425 Z"
+                fill="#B1B3B6" stroke="#414042" stroke-width="1.3"/>
+          <!-- Червоне кільце маршруту полюддя -->
+          <g fill="none" stroke="#E31E24" stroke-width="3.2" stroke-linecap="round">
+            <path d="M172,412 L112,395"/>
+            <path d="M122,388 L175,382 L175,360"/>
+            <path d="M172,342 L158,285 L168,238 L225,222"/>
+            <path d="M252,226 L262,258 L285,288 L272,332"/>
+            <path d="M265,352 L222,378"/>
+            <path d="M195,388 L182,408"/>
+          </g>
+          <!-- Наконечники стрілок маршруту -->
+          <polygon points="110,394 121,392 118,401" fill="#E31E24"/>
+          <polygon points="175,356 170,366 180,366" fill="#E31E24"/>
+          <polygon points="228,221 217,218 220,227" fill="#E31E24"/>
+          <polygon points="271,336 278,327 269,325" fill="#E31E24"/>
+          <polygon points="181,411 190,405 182,400" fill="#E31E24"/>
+          <!-- Міста (білі кружечки з чорною обводкою) -->
+          <g fill="#FFFFFF" stroke="#231F20" stroke-width="1.8">
+            <circle cx="195" cy="112" r="4.5"/>
+            <circle cx="242" cy="222" r="4"/>
+            <circle cx="180" cy="352" r="4"/>
+            <circle cx="268" cy="346" r="4"/>
+            <circle cx="198" cy="382" r="4"/>
+            <circle cx="106" cy="392" r="4"/>
+            <circle cx="176" cy="414" r="5.5" stroke-width="2.4"/>
+          </g>
+          <!-- Написи міст -->
+          <g font-family="Montserrat, sans-serif" font-weight="800" fill="#1F2124">
+            <text x="206" y="116" font-size="14">Новгород</text>
+            <text x="188" y="212" font-size="12">Смоленськ</text>
+            <text x="188" y="356" font-size="12">Любеч</text>
+            <text x="276" y="350" font-size="12">Новгородок</text>
+            <text x="206" y="384" font-size="12">Чернігів</text>
+            <text x="6" y="395" font-size="12">Іскоростень</text>
+            <text x="188" y="422" font-size="15">Київ</text>
+          </g>
+          <!-- Племена -->
+          <g font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#58595B">
+            <text x="145" y="148" transform="rotate(14 145,148)">К Р И В И Ч І</text>
+            <text x="76" y="284" transform="rotate(-28 76,284)">ДРЕГОВИЧІ</text>
+            <text x="208" y="294" transform="rotate(-38 208,294)">РАДИМИЧІ</text>
+            <text x="235" y="372" transform="rotate(-14 235,372)">СІВЕРЯНИ</text>
+            <text x="14" y="366">ДРЕВЛЯНИ</text>
+            <text x="138" y="476">ПОЛЯНИ</text>
+            <text x="335" y="438" font-size="13" fill="#231F20">ХОЗАРСЬКИЙ</text>
+            <text x="355" y="462" font-size="13" fill="#231F20">КАГАНАТ</text>
+          </g>
+        </svg>
+      `,
+
+      // Карта 11 (image_5799e2.png) — Балканські походи князя Святослава (Переяславець, Доростол)
+      map11: `
+        <svg viewBox="0 0 500 620" class="map-svg" role="img" aria-label="Історична карта 11">
+          <defs>
+            <pattern id="balkanStripes" width="12" height="12" patternTransform="rotate(35 0 0)" patternUnits="userSpaceOnUse">
+              <rect width="12" height="12" fill="#B1B3B6"/>
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#6D6E71" stroke-width="5"/>
+            </pattern>
+          </defs>
+          <rect width="500" height="620" fill="#D1D3D4"/>
+          <!-- Балтійське та Чорне моря -->
+          <path d="M0,0 L145,0 L125,85 L68,145 L0,185 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <path d="M192,475 C255,442 365,442 442,475 L442,575 L192,575 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Держава Святослава (коричнево-бузкова заливка) -->
+          <path d="M235,45 L285,12 L345,35 L408,118 L475,165 L405,265 L352,335 L285,388 L225,375 L155,375 L125,295 L162,195 L178,95 Z"
+                fill="#A87E84" stroke="#5E4347" stroke-width="1.6"/>
+          <!-- Заштрихована зона впливу між Дністром та Дунаєм -->
+          <path d="M155,375 L225,375 L252,418 L285,448 L225,478 L192,495 L168,452 Z"
+                fill="url(#balkanStripes)" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Річки -->
+          <g fill="none" stroke="#414042" stroke-width="1.2" stroke-dasharray="2 2">
+            <path d="M242,292 L292,355 L345,382 L295,435"/>
+            <path d="M145,265 L242,292"/>
+            <path d="M295,215 L252,272"/>
+            <path d="M105,365 L192,455"/>
+            <path d="M125,405 L182,482"/>
+          </g>
+          <!-- Чорна стрілка походу з Києва на Дунай -->
+          <g fill="none" stroke="#231F20" stroke-width="2.4" stroke-linecap="round">
+            <path d="M242,292 L295,355 L348,378 L342,408 L288,432 L225,455 L192,495 L168,518"/>
+          </g>
+          <polygon points="165,521 174,518 168,511" fill="#231F20"/>
+          <!-- Червоні стрілки бойових дій на Балканах (Доростол, Преслав) -->
+          <g fill="none" stroke="#E31E24" stroke-width="2.6" stroke-linecap="round">
+            <path d="M162,522 L102,572"/>
+            <path d="M104,574 L148,588"/>
+            <path d="M152,592 L168,612 L154,552 L162,525"/>
+          </g>
+          <polygon points="100,574 110,572 105,565" fill="#E31E24"/>
+          <polygon points="163,522 157,531 166,532" fill="#E31E24"/>
+          <!-- Міста -->
+          <circle cx="242" cy="292" r="4" fill="#FFFFFF" stroke="#231F20" stroke-width="1.8"/>
+          <circle cx="192" cy="495" r="3.5" fill="#231F20"/>
+          <circle cx="164" cy="522" r="3.5" fill="#231F20"/>
+          <!-- Написи -->
+          <g font-family="Montserrat, sans-serif" font-weight="800" fill="#1F2124">
+            <text x="195" y="294" font-size="14">Київ</text>
+            <text x="448" y="368" font-size="13">Саркел</text>
+            <text x="382" y="458" font-size="12">Тмутаракань</text>
+            <text x="242" y="555" font-size="13">Ч О Р Н Е   М О Р Е</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-weight="800" fill="#E31E24">
+            <text x="276" y="388" font-size="13" transform="rotate(-14 276,388)">П Е Ч Е Н І Г И</text>
+            <text x="72" y="492" font-size="13">Переяславець</text>
+            <text x="172" y="528" font-size="13">Доростол</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="11" font-style="italic" font-weight="600" fill="#3E3F40">
+            <text x="268" y="316" transform="rotate(32 268,316)">Дніпро</text>
+            <text x="152" y="262">Припʼять</text>
+            <text x="268" y="242" transform="rotate(-48 268,242)">Десна</text>
+            <text x="115" y="368" transform="rotate(24 115,368)">Дністер</text>
+          </g>
+        </svg>
+      `,
+
+      // Карта 12 (image_57eb79.png) — Русь за Володимира Великого (Червенські міста: Червень, Берестя; похід на Корсунь/Херсонес)
+      map12: `
+        <svg viewBox="0 0 500 620" class="map-svg" role="img" aria-label="Історична карта 12">
+          <rect width="500" height="620" fill="#DCDCDD"/>
+          <!-- Моря -->
+          <path d="M0,0 L145,0 L125,85 L68,145 L0,185 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <path d="M188,475 C255,442 365,442 442,475 L442,575 L188,575 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Сусіди зліва (темно-сірі) -->
+          <path d="M0,255 L88,262 L92,335 L82,368 L0,368 Z" fill="#808285" stroke="#414042" stroke-width="1.2"/>
+          <path d="M0,385 L85,402 L88,468 L0,475 Z" fill="#808285" stroke="#414042" stroke-width="1.2"/>
+          <!-- Межі Русі (товстий чорний контур) -->
+          <path d="M235,45 L305,4 L365,32 L412,118 L448,145 L392,265 L345,335 L275,388 L225,388 L175,402 L125,375 L82,368 L92,285 L155,235 L178,95 Z"
+                fill="#D1D3D4" stroke="#231F20" stroke-width="3.2"/>
+          <!-- Приєднані західні міста (Берестя, Червень, Белз, Перемишль) -->
+          <g fill="#FFFFFF" stroke="#231F20" stroke-width="1.6">
+            <circle cx="105" cy="272" r="3.5"/>
+            <circle cx="106" cy="316" r="3.5"/>
+            <circle cx="114" cy="332" r="3.5"/>
+            <circle cx="94" cy="356" r="3.5"/>
+            <circle cx="242" cy="322" r="4"/>
+            <circle cx="308" cy="492" r="4"/>
+          </g>
+          <!-- Червоні стрілки походу на Корсунь (Херсонес) -->
+          <g fill="none" stroke="#E31E24" stroke-width="2.8" stroke-linecap="round">
+            <path d="M242,328 L315,378"/>
+            <path d="M332,392 L328,415 L276,438"/>
+            <path d="M268,448 C242,462 248,478 298,492"/>
+          </g>
+          <polygon points="318,380 307,378 312,370" fill="#E31E24"/>
+          <polygon points="272,440 283,441 279,432" fill="#E31E24"/>
+          <polygon points="302,493 291,495 294,486" fill="#E31E24"/>
+          <!-- Написи -->
+          <g font-family="Montserrat, sans-serif" font-weight="800" fill="#E31E24">
+            <text x="114" y="272" font-size="13">Берестя</text>
+            <text x="98" y="308" font-size="13">Червень</text>
+            <text x="275" y="512" font-size="13">Херсонес</text>
+            <text x="272" y="527" font-size="13">(Корсунь)</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-weight="800" fill="#1F2124">
+            <text x="122" y="335" font-size="11.5">Белз</text>
+            <text x="102" y="362" font-size="11.5">Перемишль</text>
+            <text x="248" y="318" font-size="13">Київ</text>
+            <text x="415" y="395" font-size="12">Біла Вежа</text>
+            <text x="378" y="454" font-size="11.5">Тмутаракань</text>
+            <text x="215" y="588" font-size="12">Константинополь</text>
+            <text x="215" y="555" font-size="13">Ч О Р Н Е   М О Р Е</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#414042">
+            <text x="128" y="395" transform="rotate(-14 128,395)">Б І Л І   Х О Р В А Т И</text>
+            <text x="262" y="422" transform="rotate(-24 262,422)">П Е Ч Е Н І Г И</text>
+          </g>
+        </svg>
+      `,
+
+      // Карта 13 (image_57eba0.png) — Розгром половців (Шарукань, Сугров, Київська, Чернігівська, Переяславська землі — 1111 р.)
+      map13: `
+        <svg viewBox="0 0 580 480" class="map-svg" role="img" aria-label="Історична карта 13">
+          <rect width="580" height="480" fill="#E6E7E8"/>
+          <!-- Чорне та Азовське моря -->
+          <path d="M125,480 L175,412 L255,412 L345,425 L415,385 L465,385 L435,435 L580,435 L580,480 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <path d="M335,382 C365,355 425,352 465,368 C472,388 425,405 365,402 C338,398 332,388 335,382 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Руські землі (сірі зони) -->
+          <path d="M0,0 L215,0 L195,125 L202,215 L125,245 L0,215 Z" fill="#A7A9AC" stroke="#231F20" stroke-width="2"/>
+          <path d="M215,0 L485,0 L435,85 L295,95 L202,145 L195,125 Z" fill="#939598" stroke="#231F20" stroke-width="1.6"/>
+          <path d="M202,145 L295,95 L435,85 L425,155 L315,195 L202,215 Z" fill="#D1D3D4" stroke="#231F20" stroke-width="2.2"/>
+          <path d="M0,215 L125,245 L165,365 L135,445 L75,425 L0,335 Z" fill="#B1B3B6" stroke="#231F20" stroke-width="2"/>
+          <!-- Червоні стрілки походів руських князів у степ на Шарукань і Сугров -->
+          <g fill="none" stroke="#E31E24" stroke-width="2.8" stroke-linecap="round">
+            <path d="M188,145 L225,155 L295,175"/>
+            <path d="M302,175 L412,165"/>
+            <path d="M418,172 L435,205"/>
+            <path d="M188,152 L225,198"/>
+            <path d="M235,205 L308,238"/>
+            <path d="M318,242 L365,268 L365,305 L402,325"/>
+          </g>
+          <polygon points="298,176 287,179 289,170" fill="#E31E24"/>
+          <polygon points="415,165 404,161 405,170" fill="#E31E24"/>
+          <polygon points="437,208 437,197 429,201" fill="#E31E24"/>
+          <polygon points="405,327 398,318 393,326" fill="#E31E24"/>
+          <!-- Схрещені мечі -->
+          <g stroke="#E31E24" stroke-width="2">
+            <line x1="428" y1="206" x2="444" y2="222"/><line x1="444" y1="206" x2="428" y2="222"/>
+            <line x1="398" y1="324" x2="414" y2="340"/><line x1="414" y1="324" x2="398" y2="340"/>
+          </g>
+          <!-- Намети кочовиків (кибитки) -->
+          <g fill="#231F20">
+            <path d="M225,305 L233,288 L241,305 Z"/>
+            <path d="M288,365 L296,348 L304,365 Z"/>
+            <path d="M368,295 L376,278 L384,295 Z"/>
+            <path d="M425,275 L433,258 L441,275 Z"/>
+            <path d="M452,202 L460,185 L468,202 Z"/>
+            <path d="M475,142 L483,125 L491,142 Z"/>
+          </g>
+          <!-- Міста -->
+          <circle cx="188" cy="145" r="3.5" fill="#FFFFFF" stroke="#E31E24" stroke-width="1.8"/>
+          <circle cx="225" cy="155" r="3.5" fill="#FFFFFF" stroke="#E31E24" stroke-width="1.8"/>
+          <circle cx="416" cy="165" r="3.5" fill="#FFFFFF" stroke="#231F20" stroke-width="1.6"/>
+          <!-- Написи -->
+          <g font-family="Montserrat, sans-serif" font-weight="800" fill="#1F2124">
+            <text x="154" y="148" font-size="11.5">Київ</text>
+            <text x="228" y="148" font-size="11.5">Переяслав</text>
+            <text x="218" y="88" font-size="11.5">Чернігів</text>
+            <text x="422" y="162" font-size="11.5">Шарукань</text>
+            <text x="382" y="185" font-size="11">Сугров</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="11.5" font-weight="700" fill="#3E3F40">
+            <text x="22" y="62" transform="rotate(42 22,62)">К И Ї В С Ь К А   З Е М Л Я</text>
+            <text x="215" y="24">Ч Е Р Н І Г І В С Ь К А   З Е М Л Я</text>
+            <text x="242" y="162" transform="rotate(-38 242,162)">П Е Р Е Я С Л А В С Ь К А   З Е М Л Я</text>
+            <text x="28" y="275" transform="rotate(48 28,275)">Г А Л И Ц Ь К А   З Е М Л Я</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="14" font-weight="800" fill="#E31E24">
+            <text x="235" y="345">П</text><text x="315" y="335">О</text><text x="355" y="318">Л</text>
+            <text x="405" y="292">О</text><text x="455" y="262">В</text><text x="505" y="222">Ц</text><text x="545" y="165">І</text>
+          </g>
+        </svg>
+      `,
+
+      // Карта 14 (image_57ebd9.jpg) — Удільні князівства у складі Королівства Руського (1-Волинське, 2-Переяславське, 3-Галицьке, 4-Київське)
+      map14: `
+        <svg viewBox="0 0 560 500" class="map-svg" role="img" aria-label="Історична карта 14">
+          <defs>
+            <pattern id="horizHatch" width="8" height="8" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="8" y2="0" stroke="#939598" stroke-width="2"/>
+            </pattern>
+            <pattern id="vertHatch" width="8" height="8" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#939598" stroke-width="2"/>
+            </pattern>
+            <pattern id="diagRightHatch" width="9" height="9" patternTransform="rotate(35 0 0)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="9" stroke="#939598" stroke-width="2.2"/>
+            </pattern>
+            <pattern id="diagLeftHatch" width="12" height="12" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#939598" stroke-width="4.5"/>
+            </pattern>
+          </defs>
+          <rect width="560" height="500" fill="#F7F7F7"/>
+          <!-- Чорне море справа внизу -->
+          <path d="M275,500 L315,442 L415,438 L465,412 L560,412 L560,500 Z" fill="#D1D3D4"/>
+          <!-- 1: Волинське князівство -->
+          <path d="M88,18 L168,12 L195,55 L145,88 L152,155 L215,212 L212,265 L145,252 L65,222 L52,145 L72,68 Z"
+                fill="url(#horizHatch)" stroke="#6D6E71" stroke-width="1.6"/>
+          <!-- 3: Галицьке князівство -->
+          <path d="M65,222 L145,252 L212,265 L235,318 L315,442 L265,495 L188,485 L125,365 L12,265 L25,232 Z"
+                fill="url(#diagRightHatch)" stroke="#6D6E71" stroke-width="1.6"/>
+          <!-- 4: Київське князівство -->
+          <path d="M252,122 L298,125 L315,195 L325,245 L395,295 L275,302 L235,318 L212,265 L215,212 L242,155 Z"
+                fill="url(#vertHatch)" stroke="#6D6E71" stroke-width="1.6"/>
+          <!-- 2: Переяславське князівство -->
+          <path d="M325,195 L455,205 L488,255 L442,308 L395,295 L325,245 Z"
+                fill="url(#diagLeftHatch)" stroke="#6D6E71" stroke-width="1.6"/>
+          <!-- Червоний зовнішній контур об'єднаної держави -->
+          <path d="M88,18 L168,12 L195,55 L145,88 L152,155 L215,212 L242,155 L252,122 L298,125 L315,195 L455,205 L488,255 L442,308 L395,295 L275,302 L235,318 L315,442 L265,495 L188,485 L125,365 L12,265 L25,232 L65,222 L52,145 L72,68 Z"
+                fill="none" stroke="#E31E24" stroke-width="3.4" stroke-linejoin="round"/>
+          <!-- Великі червоні цифри 1, 2, 3, 4 -->
+          <g font-family="Georgia, serif" font-size="24" font-weight="700" fill="#E31E24">
+            <text x="95" y="76">1</text>
+            <text x="362" y="268">2</text>
+            <text x="112" y="292">3</text>
+            <text x="262" y="182">4</text>
+          </g>
+          <!-- Міста -->
+          <g fill="#FFFFFF" stroke="#231F20" stroke-width="1.6">
+            <circle cx="88" cy="118" r="3.5"/>
+            <circle cx="105" cy="192" r="3.5"/>
+            <circle cx="88" cy="248" r="3.5"/>
+            <circle cx="148" cy="222" r="3.5"/>
+            <circle cx="315" cy="218" r="3.5"/>
+            <circle cx="392" cy="242" r="3.5"/>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="11.5" font-weight="700" fill="#1F2124">
+            <text x="68" y="110">Берестя</text>
+            <text x="112" y="196">Володимир</text>
+            <text x="155" y="226">Кременець</text>
+            <text x="78" y="264">Львів</text>
+            <text x="282" y="220">Київ</text>
+            <text x="372" y="234">Пирятин</text>
+            <text x="328" y="152">Любеч</text>
+            <text x="375" y="128">Новгород-Сіверський</text>
+          </g>
+        </svg>
+      `,
+
+      // Карта 15 (image_57ec37.jpg) — Українські землі у складі Великого князівства Литовського, Польщі та Кримського ханства (XV ст.)
+      map15: `
+        <svg viewBox="0 0 540 560" class="map-svg" role="img" aria-label="Історична карта 15">
+          <defs>
+            <pattern id="crimeaHatch" width="12" height="12" patternTransform="rotate(-40 0 0)" patternUnits="userSpaceOnUse">
+              <rect width="12" height="12" fill="#E6E7E8"/>
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#808285" stroke-width="5"/>
+            </pattern>
+          </defs>
+          <rect width="540" height="560" fill="#F1F2F2"/>
+          <!-- Чорне та Азовське моря -->
+          <path d="M235,560 L275,492 L365,482 L385,512 L455,515 L455,560 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <path d="M412,482 C435,455 485,452 515,472 C518,492 475,508 432,502 Z" fill="#FFFFFF" stroke="#58595B" stroke-width="1.2"/>
+          <!-- Кримське ханство та степи (діагональна штриховка) -->
+          <path d="M315,462 L392,435 L485,375 L540,345 L540,545 L475,545 L455,515 L395,525 L365,482 Z"
+                fill="url(#crimeaHatch)" stroke="#58595B" stroke-width="1.3"/>
+          <!-- Червоний кордон Великого князівства Литовського -->
+          <path d="M68,0 L285,0 L355,8 L415,65 L478,125 L485,225 L522,335 L445,392 L385,438 L315,462 L292,495 L235,432 L222,325 L165,332 L112,272 L135,232 L175,205 L85,232 L58,172 L95,125 L68,52 Z"
+                fill="none" stroke="#E31E24" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Внутрішні межі земель (пунктир) -->
+          <g fill="none" stroke="#414042" stroke-width="1.3" stroke-dasharray="3 3">
+            <path d="M135,232 L188,225 L232,215 L295,295"/>
+            <path d="M188,225 L178,285 L222,325"/>
+            <path d="M295,295 L295,365 L355,442"/>
+            <path d="M295,295 L385,215 L415,142"/>
+          </g>
+          <!-- Назва держави червоним -->
+          <g font-family="Montserrat, sans-serif" font-size="13.5" font-weight="800" fill="#E31E24" letter-spacing="1.5">
+            <text x="202" y="142">ВЕЛИКЕ КНЯЗІВСТВО</text>
+            <text x="242" y="168">ЛИТОВСЬКЕ</text>
+          </g>
+          <!-- Міста -->
+          <g fill="#FFFFFF" stroke="#231F20" stroke-width="1.5">
+            <circle cx="162" cy="88" r="3.5"/>
+            <circle cx="105" cy="198" r="3.5"/>
+            <circle cx="145" cy="268" r="3.5"/>
+            <circle cx="178" cy="295" r="3.5"/>
+            <circle cx="105" cy="305" r="3.5"/>
+            <circle cx="295" cy="295" r="4"/>
+            <circle cx="318" cy="252" r="3.5"/>
+            <circle cx="242" cy="378" r="3.5"/>
+            <circle cx="385" cy="492" r="3.5"/>
+            <circle cx="468" cy="542" r="3.5"/>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#1F2124">
+            <text x="168" y="84">Вільнюс</text>
+            <text x="95" y="188">Берестя</text>
+            <text x="152" y="272">Луцьк</text>
+            <text x="162" y="310">Острог</text>
+            <text x="85" y="322">Львів</text>
+            <text x="262" y="298">Київ</text>
+            <text x="325" y="255">Чернігів</text>
+            <text x="250" y="382">Брацлав</text>
+            <text x="335" y="495">Перекоп</text>
+            <text x="475" y="546">Кафа</text>
+          </g>
+          <g font-family="Montserrat, sans-serif" font-size="11.5" font-weight="800" fill="#231F20">
+            <text x="2" y="258">КОРОЛІВСТВО</text>
+            <text x="12" y="274">ПОЛЬЩА</text>
+            <text x="12" y="458">КОРОЛІВСТВО</text>
+            <text x="18" y="474">УГОРЩИНА</text>
+            <text x="168" y="492">КНЯЗ.</text>
+            <text x="158" y="508">МОЛДАВІЯ</text>
+            <text x="218" y="538" font-size="10">ОСМАНСЬКА</text>
+            <text x="224" y="550" font-size="10">ІМПЕРІЯ</text>
+          </g>
+        </svg>
+      `,
+    };
+
+    // Можливість замінити будь-яку карту власним завантаженим зображенням
+    const uploadedMapImages = {};
+
+    function uploadMapFile(event, mapKey, questionId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedMapImages[mapKey] = e.target.result;
+        refreshCard(questionId);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function getMapVisualMarkup(mapKey, questionId) {
+      if (uploadedMapImages[mapKey]) {
+        return `<img src="${uploadedMapImages[mapKey]}" alt="Історична карта до завдання №${questionId}" class="w-full h-auto rounded-2xl object-contain" />`;
+      }
+      return MAP_SVGS[mapKey] || '';
+    }
+
+    // ==================== 15 КАРТОГРАФІЧНИХ ЗАВДАНЬ У ФОРМАТІ НМТ ====================
+    const MAP_QUESTIONS = [
+      {
+        id: 1,
+        mapKey: 'map1',
+        type: 'single',
+        text: 'Яка характерна риса притаманна носіям археологічної культури, ареал поширення якої окреслено на картосхемі?',
+        options: [
+          { key: 'А', label: 'спорудження великих поселень-протоміст із двоповерховими глинобитними житлами та виготовлення розписної кераміки' },
+          { key: 'Б', label: 'панування кочового скотарства та спорудження високих царських курганів у причорноморських степах' },
+          { key: 'В', label: 'масове виготовлення залізних мечів-акінаків і ведення тривалих воєн із державами Передньої Азії' },
+          { key: 'Г', label: 'заснування перших античних міст-полісів на узбережжі Чорного моря та карбування монет' },
+        ],
+        correct: 'А',
+        explanation: 'На карті зображено ареал трипільської археологічної культури (Лука-Врублевецька, Кукутені, Тальянки, Майданецьке) у межиріччі Дністра та Дніпра. Трипільці жили в протомістах, будували двоповерхові житла й виготовляли кераміку зі спіральним розписом.',
+        focusArea: 'Трипільська культура (доба енеоліту): географія поселень-протоміст (Тальянки, Майданецьке) та господарсько-побутові ознаки.',
+      },
+      {
+        id: 2,
+        mapKey: 'map2',
+        type: 'single',
+        text: 'Який народ створив заштриховане на картосхемі державне утворення?',
+        options: [
+          { key: 'А', label: 'кіммерійці' },
+          { key: 'Б', label: 'скіфи' },
+          { key: 'В', label: 'сармати' },
+          { key: 'Г', label: 'готи' },
+        ],
+        correct: 'Б',
+        explanation: 'Велика Скіфія V–IV ст. до н. е. охоплювала степову та лісостепову зони від Дунаю до Дону. Її найвідомішими царськими курганами в Нижньому Подніпровʼї є Товста Могила, Чортомлик, Солоха та Гайманова Могила.',
+        focusArea: 'Велика Скіфія (V–IV ст. до н. е.): територія держави, кургани Нижнього Подніпровʼя та сусідство з античними містами.',
+      },
+      {
+        id: 3,
+        mapKey: 'map3',
+        type: 'single',
+        text: 'Наступ яких кочових племен відображено червоними стрілками на картосхемі?',
+        options: [
+          { key: 'А', label: 'сарматів' },
+          { key: 'Б', label: 'печенігів' },
+          { key: 'В', label: 'половців' },
+          { key: 'Г', label: 'гунів' },
+        ],
+        correct: 'А',
+        explanation: 'У III ст. до н. е. іраномовні кочові племена сарматів перейшли Дон і витіснили скіфів зі степів Північного Причорноморʼя, унаслідок чого утворилася Мала Скіфія зі столицею в Неаполі Скіфському.',
+        focusArea: 'Вторгнення сарматів у III ст. до н. е., занепад Великої Скіфії та утворення Малої Скіфії (Неаполь Скіфський).',
+      },
+      {
+        id: 4,
+        mapKey: 'map4',
+        type: 'single',
+        text: 'Який історичний процес V–VII ст. відображено на картосхемі?',
+        options: [
+          { key: 'А', label: 'Велика грецька колонізація узбережжя Чорного та Середземного морів' },
+          { key: 'Б', label: 'Велике розселення словʼян' },
+          { key: 'В', label: 'походи київських князів на Константинополь і Дунайську Болгарію' },
+          { key: 'Г', label: 'монгольська навала на країни Центрально-Східної Європи' },
+        ],
+        correct: 'Б',
+        explanation: 'На карті показано прабатьківщину словʼян (між Віслою, Припʼяттю та Дніпром) і три основні напрямки Великого розселення словʼян у V–VII ст.: на захід (до Ельби), південь (на Балкани, в обхід аварів) та північний схід.',
+        focusArea: 'Велике розселення словʼян (V–VII ст.): прабатьківщина, напрямки міграції та формування західних, південних і східних словʼян.',
+      },
+      {
+        id: 5,
+        mapKey: 'map5',
+        type: 'single',
+        text: 'Який висновок про розвиток східнословʼянських племінних союзів VIII–IX ст. можна зробити на основі аналізу картосхеми?',
+        options: [
+          { key: 'А', label: 'Через землі полян, сіверян і кривичів пролягала головна водна магістраль тогочасної Східної Європи — торговельний шлях «із варяг у греки», що сприяло формуванню державності.' },
+          { key: 'Б', label: 'Усі східнословʼянські племінні союзи були надійно захищені від нападів степових кочовиків гірськими хребтами Карпат на південному сході.' },
+          { key: 'В', label: 'Древляни та волиняни безпосередньо межували з Хозарським каганатом і сплачували йому данину сріблом та хутряними шкурками.' },
+          { key: 'Г', label: 'Білі хорвати та тиверці контролювали північне узбережжя Балтійського моря й вели морську торгівлю зі Скандинавією.' },
+        ],
+        correct: 'А',
+        explanation: 'На карті чітко видно жирну лінію торговельного шляху «із варяг у греки», що проходить вздовж Дніпра через землі полян (Старокиївська гора), сіверян та північних союзів. Поєднання словʼянських земель цим шляхом стало економічною передумовою утворення Русі.',
+        focusArea: 'Східнословʼянські племінні союзи VIII–IX ст. та роль шляху «із варяг у греки» в обʼєднанні земель навколо Києва.',
+      },
+      {
+        id: 6,
+        mapKey: 'map6',
+        type: 'single',
+        text: 'Який торговельний маршрут виділено на картосхемі червоною лінією?',
+        options: [
+          { key: 'А', label: 'шлях «із варяг у греки»' },
+          { key: 'Б', label: 'Великий шовковий шлях' },
+          { key: 'В', label: 'Чорний та Кучманський шляхи' },
+          { key: 'Г', label: 'Чумацький шлях' },
+        ],
+        correct: 'А',
+        explanation: 'Червоною лінією позначено головний водний торговельний маршрут Русі — шлях «із варяг у греки», що зʼєднував Скандинавію (Балтійське море) та Візантійську імперію (Константинополь) через Дніпро.',
+        focusArea: 'Торговельний шлях «із варяг у греки»: маршрут, ключові міста та значення для економічного піднесення Русі.',
+      },
+      {
+        id: 7,
+        mapKey: 'map7',
+        type: 'single',
+        text: 'Територіальні межі Русі за часів правління якого князя окреслено червоним контуром на картосхемі?',
+        options: [
+          { key: 'А', label: 'Олега' },
+          { key: 'Б', label: 'Святослава Ігоровича' },
+          { key: 'В', label: 'Ярослава Мудрого' },
+          { key: 'Г', label: 'Володимира Мономаха' },
+        ],
+        correct: 'А',
+        explanation: 'У 882 р. князь Олег обʼєднав Північну (Новгород) та Південну (Київ) Русь, проголосивши Київ «матірʼю міст руських», і підкорив сусідні східнословʼянські племінні союзи.',
+        focusArea: 'Утворення Київської держави: діяльність князя Олега (882–912 рр.), обʼєднання Новгорода і Києва.',
+      },
+      {
+        id: 8,
+        mapKey: 'map8',
+        type: 'single',
+        text: 'Воєнні походи якого київського князя позначено червоними стрілками на картосхемі?',
+        options: [
+          { key: 'А', label: 'Аскольда' },
+          { key: 'Б', label: 'Ігоря' },
+          { key: 'В', label: 'Ольги' },
+          { key: 'Г', label: 'Данила Романовича' },
+        ],
+        correct: 'Б',
+        explanation: 'На карті червоним кольором виділено морські походи князя Ігоря на Константинополь: невдалий похід 941 р. (коли візантійці спалили руський флот «грецьким вогнем») та похід 944 р., що завершився мирним договором.',
+        focusArea: 'Зовнішня політика князя Ігоря: походи на Візантію 941 та 944 рр. і русько-візантійський договір 944 р.',
+      },
+      {
+        id: 9,
+        mapKey: 'map9',
+        type: 'single',
+        text: 'Воєнні кампанії якого київського князя позначено червоними стрілками на картосхемі?',
+        options: [
+          { key: 'А', label: 'Святослава Ігоровича' },
+          { key: 'Б', label: 'Володимира Великого' },
+          { key: 'В', label: 'Ярослава Мудрого' },
+          { key: 'Г', label: 'Мстислава Володимировича' },
+        ],
+        correct: 'А',
+        explanation: 'Червоними стрілками позначено Східний похід князя Святослава Ігоровича (964–965 рр.), під час якого було підкорено вʼятичів, розгромлено Волзьку Булгарію та знищено Хозарський каганат (взято столицю Ітіль і фортецю Саркел).',
+        focusArea: 'Східний похід князя Святослава Ігоровича (964–965 рр.) та розгром Хозарського каганату.',
+      },
+      {
+        id: 10,
+        mapKey: 'map10',
+        type: 'single',
+        text: 'Яке явище з історії Русі X ст. відображено червоними стрілками на картосхемі?',
+        options: [
+          { key: 'А', label: 'щорічний обʼїзд князем із дружиною підвладних земель для збору данини (полюддя) та його впорядкування княгинею Ольгою' },
+          { key: 'Б', label: 'хрещення жителів руських міст і будівництво перших камʼяних храмів' },
+          { key: 'В', label: 'спільний похід руських князів у степ проти половецьких ханів' },
+          { key: 'Г', label: 'наступ монгольських військ хана Батия на Південно-Західну Русь' },
+        ],
+        correct: 'А',
+        explanation: 'Кільцевий маршрут з Києва через землі древлян (Іскоростень), дреговичів, кривичів (Смоленськ), радимичів та сіверян (Новгородок, Чернігів) відображає шлях полюддя та реформу збору данини княгинею Ольгою.',
+        focusArea: 'Внутрішня політика князя Ігоря та княгині Ольги: полюддя, повстання древлян (945 р.), «уроки» та «погости».',
+      },
+      {
+        id: 11,
+        mapKey: 'map11',
+        type: 'single',
+        text: 'Яким був головний наслідок воєнних кампаній, відображених на картосхемі?',
+        options: [
+          { key: 'А', label: 'приєднання Болгарського царства до Київської держави та перенесення столиці Русі на Дунай' },
+          { key: 'Б', label: 'відмова Русі від претензій на візантійські володіння в Криму й на Дунаї та загибель князя Святослава біля дніпровських порогів' },
+          { key: 'В', label: 'остаточний розгром печенізьких орд у Причорноморʼї та будівництво Змієвих валів' },
+          { key: 'Г', label: 'хрещення князя та його дружини в Константинополі й укладення династичного шлюбу' },
+        ],
+        correct: 'Б',
+        explanation: 'На карті зображено Балканські походи князя Святослава Ігоровича (968–971 рр.): взяття Переяславця та облогу Доростола. За мирним договором 971 р. з імператором Іоанном Цимісхієм Святослав залишив Болгарію, а на зворотному шляху (972 р.) загинув у засідці печенігів біля порогів.',
+        focusArea: 'Балканські походи князя Святослава (Переяславець, Доростол, 968–971 рр.) та їхні наслідки.',
+      },
+      {
+        id: 12,
+        mapKey: 'map12',
+        type: 'single',
+        text: 'Який причинно-наслідковий звʼязок поєднує події, позначені червоним кольором на картосхемі?',
+        options: [
+          { key: 'А', label: 'завершення «збирання» руських земель навколо Києва та похід на Корсунь спонукали князя Володимира до запровадження християнства як державної релігії' },
+          { key: 'Б', label: 'поразка руського війська під Корсунем змусила князя Ярослава Мудрого поступитися Червенськими містами на користь Польщі' },
+          { key: 'В', label: 'рішення Любецького зʼїзду князів закріпили Берестя та Червень як спадкову вотчину за нащадками Святослава' },
+          { key: 'Г', label: 'захоплення Херсонеса половцями перекрило шлях «із варяг у греки» і спричинило занепад Києва' },
+        ],
+        correct: 'А',
+        explanation: 'На карті показано державу Володимира Великого: приєднання західних земель (Червенські міста — Червень, Перемишль, Белз; Берестя) та Корсунський похід 988 р., який став безпосереднім кроком до одруження з візантійською царівною Анною і хрещення Русі.',
+        focusArea: 'Державна діяльність Володимира Великого: приєднання Червенських міст (981 р.), Корсунський похід та хрещення Русі (988 р.).',
+      },
+      {
+        id: 13,
+        mapKey: 'map13',
+        type: 'single',
+        text: 'Яку зміну в зовнішньополітичній стратегії Русі ілюструють напрямки червоних стрілок на картосхемі?',
+        options: [
+          { key: 'А', label: 'перехід руських князів на чолі з Володимиром Мономахом від пасивної оборони прикордонних фортець до наступальних обʼєднаних походів у степ' },
+          { key: 'Б', label: 'спробу князя Ігоря Святославича самотужки розгромити половців на річці Каялі, що завершилася його полоном' },
+          { key: 'В', label: 'спільний похід русько-половецького війська проти монгольських туменів на річку Калку' },
+          { key: 'Г', label: 'витіснення печенігів за Дунай після вирішальної битви під стінами Києва у 1036 році' },
+        ],
+        correct: 'А',
+        explanation: 'На карті зображено переможні спільні походи руських князів (1103, 1107, 1111 рр.) під проводом Володимира Мономаха вглиб половецьких степів — взяття міст Шарукань і Сугров на Сіверському Дінці, що надовго убезпечило південні рубежі Русі.',
+        focusArea: 'Боротьба з половцями на початку XII ст.: обʼєднані степові походи Володимира Мономаха (Шарукань, Сугров, «хрестовий похід» 1111 р.).',
+      },
+      {
+        id: 14,
+        mapKey: 'map14',
+        type: 'single',
+        text: 'Яке твердження правильно характеризує державне утворення, територію якого окреслено червоним контуром і позначено цифрами 1–4?',
+        options: [
+          { key: 'А', label: 'обʼєднання Галицької (3) та Волинської (1) земель у 1199 р. створило державу, яка згодом поширила вплив на Київську (4) та Переяславську (2) землі й отримала статус королівства' },
+          { key: 'Б', label: 'усі позначені цифрами 1–4 землі у 1240 р. увійшли безпосередньо до складу Польського королівства за умовами Кревської унії' },
+          { key: 'В', label: 'цифрою 1 позначено Чернігово-Сіверське князівство, яке очолило визвольну боротьбу проти хрестоносців під Дорогочином' },
+          { key: 'Г', label: 'держава у вказаних межах утворилася внаслідок перемоги литовського князя Ольгерда над Золотою Ордою на річці Сині Води' },
+        ],
+        correct: 'А',
+        explanation: 'На карті червоним контуром виділено Галицько-Волинську державу (Королівство Руське) в період її найбільшого розширення (до 1240 р. та за Данила й Лева Даниловичів): 1 — Волинське, 2 — Переяславське, 3 — Галицьке, 4 — Київське князівства.',
+        focusArea: 'Територіальний склад Галицько-Волинської держави (Королівства Руського): Галичина, Волинь, Київщина та Переяславщина.',
+      },
+      {
+        id: 15,
+        mapKey: 'map15',
+        type: 'single',
+        text: 'Який висновок про політичне становище українських земель можна зробити на основі аналізу картосхеми?',
+        options: [
+          { key: 'А', label: 'українські землі опинилися розділеними між кількома державами (ВКЛ, Польщею, Угорщиною, Молдавією та Кримським ханством), а в межах ВКЛ у 1452 та 1471 рр. було ліквідовано Волинське й Київське удільні князівства' },
+          { key: 'Б', label: 'Велике князівство Литовське та Королівство Польща вже обʼєдналися в єдину федеративну державу Річ Посполиту за умовами Люблінської унії' },
+          { key: 'В', label: 'Кримське ханство було повністю приєднане до Великого князівства Литовського після перемоги князя Вітовта на річці Ворсклі' },
+          { key: 'Г', label: 'Галичина (Львів) і Західне Поділля перебували у складі Великого князівства Литовського, а Київ і Чернігів — у складі Польщі' },
+        ],
+        correct: 'А',
+        explanation: 'Карта відображає ситуацію другої половини XV ст. (після 1475–1478 рр., коли Кримське ханство стало васалом Османської імперії, а в ВКЛ у 1452 р. ліквідували Волинське та в 1471 р. — Київське удільні князівства). Львів і Камʼянець уже в складі Польщі, Закарпаття — в Угорщині, Буковина — у Молдавії.',
+        focusArea: 'Українські землі у складі іноземних держав у другій половині XV ст. (ВКЛ, Польща, Угорщина, Молдавія, Кримське ханство).',
+      },
+    ];
+
+    const userAnswers = {};
+    let isSubmitted = false;
+    let remainingSeconds = 20 * 60;
+    let timerPaused = false;
+    let timerInterval = null;
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerPaused || isSubmitted) return;
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          showNotice('Час вичерпано! Перевіряємо ваші відповіді за картами.', 'warn');
+          submitMapsTest();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(remainingSeconds / 60);
+      const s = remainingSeconds % 60;
+      const el = document.getElementById('timer-display');
+      if (el) el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleTimer() {
+      timerPaused = !timerPaused;
+      const btn = document.getElementById('btn-pause');
+      if (btn) btn.textContent = timerPaused ? 'Продовжити' : 'Пауза';
+    }
+
+    function showNotice(msg, tone = 'info') {
+      const box = document.getElementById('notice-box');
+      const txt = document.getElementById('notice-text');
+      if (!box || !txt) return;
+      box.className = 'mb-6 rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-4';
+      if (tone === 'warn') {
+        box.classList.add('bg-terracotta/10', 'border-terracotta/40', 'text-terracotta');
+      } else {
+        box.classList.add('bg-olive/10', 'border-olive/40', 'text-forest');
+      }
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function hideNotice() {
+      document.getElementById('notice-box')?.classList.add('hidden');
+    }
+
+    function openZoomModal(questionId) {
+      const q = MAP_QUESTIONS.find((item) => item.id === questionId);
+      if (!q) return;
+      const modal = document.getElementById('zoom-modal');
+      const title = document.getElementById('zoom-title');
+      const body = document.getElementById('zoom-body');
+      if (!modal || !title || !body) return;
+      title.textContent = `Карта №${q.id} · Детальний розгляд умовних позначень`;
+      body.innerHTML = `<div class="w-full max-w-3xl">${getMapVisualMarkup(q.mapKey, q.id)}</div>`;
+      modal.classList.remove('hidden');
+    }
+
+    function closeZoomModal() {
+      document.getElementById('zoom-modal')?.classList.add('hidden');
+    }
+
+    function isAnswered(q) {
+      const ans = userAnswers[q.id];
+      return typeof ans === 'string' && ans.length > 0;
+    }
+
+    function getMaxPts(q) {
+      return 1;
+    }
+
+    function getEarnedPts(q) {
+      const ans = userAnswers[q.id];
+      if (!ans) return 0;
+      return ans === q.correct ? 1 : 0;
+    }
+
+    function renderNavPills() {
+      const container = document.getElementById('nav-pills');
+      if (!container) return;
+      container.innerHTML = MAP_QUESTIONS.map((q) => {
+        let cls = 'bg-parchment hover:bg-parchmentDark text-muted border-borderWarm';
+        if (isSubmitted) {
+          const pts = getEarnedPts(q);
+          cls = pts === 1
+            ? 'bg-olive text-card border-olive font-bold'
+            : 'bg-terracotta text-card border-terracotta font-bold';
+        } else if (isAnswered(q)) {
+          cls = 'bg-forest text-card border-forest font-bold';
+        }
+        return `
+          <button
+            type="button"
+            onclick="document.getElementById('map-card-${q.id}').scrollIntoView({behavior:'smooth', block:'center'})"
+            class="px-3 py-1 rounded-xl text-xs border transition cursor-pointer tabular-nums ${cls}"
+          >
+            Карта ${q.id}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCardHtml(q) {
+      const earned = isSubmitted ? getEarnedPts(q) : null;
+
+      let badge = `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-parchmentDark text-muted border border-borderWarm">1 з 4 · 1 бал</span>`;
+      if (isSubmitted) {
+        if (earned === 1) {
+          badge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-olive/15 text-olive border border-olive/30">Правильно · 1/1 б.</span>`;
+        } else {
+          badge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-terracotta/15 text-terracotta border border-terracotta/30">Помилка · 0/1 б.</span>`;
+        }
+      }
+
+      const selected = userAnswers[q.id] || '';
+      const controlsHtml = `
+        <div class="grid grid-cols-1 gap-2.5 mt-4">
+          ${q.options
+            .map((opt) => {
+              const isSel = selected === opt.key;
+              let rowCls = 'bg-parchment/60 hover:bg-parchmentDark border-borderWarm text-ink';
+              let keyCls = 'bg-card text-forest border-borderWarm';
+
+              if (isSubmitted) {
+                if (opt.key === q.correct) {
+                  rowCls = 'bg-olive/15 border-olive text-forest font-semibold';
+                  keyCls = 'bg-olive text-card border-olive';
+                } else if (isSel && opt.key !== q.correct) {
+                  rowCls = 'bg-terracotta/12 border-terracotta text-terracotta';
+                  keyCls = 'bg-terracotta text-card border-terracotta';
+                }
+              } else if (isSel) {
+                rowCls = 'bg-olive/12 border-olive text-forest font-semibold';
+                keyCls = 'bg-forest text-card border-forest';
+              }
+
+              return `
+                <button
+                  type="button"
+                  ${isSubmitted ? 'disabled' : ''}
+                  onclick="chooseOption(${q.id}, '${opt.key}')"
+                  class="w-full text-left p-3 sm:p-3.5 rounded-2xl border transition flex items-start gap-3 cursor-pointer disabled:cursor-default ${rowCls}"
+                >
+                  <span class="w-7 h-7 rounded-xl border flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${keyCls}">
+                    ${opt.key}
+                  </span>
+                  <span class="text-sm leading-relaxed">${opt.label}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+
+      const reviewHtml = isSubmitted
+        ? `
+          <div class="mt-4 p-4 rounded-2xl bg-parchment border border-borderWarm space-y-1.5">
+            <div class="text-xs font-extrabold text-forest">
+              Правильна відповідь: <span class="text-olive">${q.correct}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">${q.explanation}</p>
+          </div>
+        `
+        : '';
+
+      return `
+        <article id="map-card-${q.id}" class="rounded-3xl bg-card border border-borderWarm p-5 sm:p-6 shadow-soft">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-forest text-card text-xs font-extrabold">
+                Карта №${q.id}
+              </span>
+              <span class="text-xs font-semibold text-olive">Робота з картосхемою</span>
+            </div>
+            ${badge}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-6 space-y-2.5">
+              <div
+                onclick="openZoomModal(${q.id})"
+                class="rounded-2xl border border-borderWarm bg-white p-2 shadow-2xs cursor-zoom-in hover:border-olive transition overflow-hidden"
+                title="Натисніть, щоб збільшити карту"
+              >
+                ${getMapVisualMarkup(q.mapKey, q.id)}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="openZoomModal(${q.id})"
+                  class="px-3 py-1.5 rounded-xl bg-parchmentDark hover:bg-borderWarm/70 text-forest text-xs font-bold border border-borderWarm transition cursor-pointer"
+                >
+                  🔍 Збільшити карту
+                </button>
+                <label class="px-3 py-1.5 rounded-xl bg-card hover:bg-parchmentDark text-muted hover:text-forest text-[11px] font-semibold border border-borderWarm cursor-pointer transition">
+                  Замінити фото карти
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadMapFile(event, '${q.mapKey}', ${q.id})" />
+                </label>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <p class="text-sm sm:text-base font-semibold text-ink leading-relaxed">
+                ${q.text}
+              </p>
+              ${controlsHtml}
+              ${reviewHtml}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAllCards() {
+      const container = document.getElementById('cards-container');
+      if (container) {
+        container.innerHTML = MAP_QUESTIONS.map((q) => renderCardHtml(q)).join('');
+      }
+    }
+
+    function refreshCard(qId) {
+      updateProgress();
+      renderNavPills();
+      const el = document.getElementById(`map-card-${qId}`);
+      const q = MAP_QUESTIONS.find((item) => item.id === qId);
+      if (el && q) el.outerHTML = renderCardHtml(q);
+    }
+
+    function chooseOption(qId, key) {
+      if (isSubmitted) return;
+      userAnswers[qId] = key;
+      refreshCard(qId);
+    }
+
+    function updateProgress() {
+      const done = MAP_QUESTIONS.filter((q) => isAnswered(q)).length;
+      const pct = Math.round((done / MAP_QUESTIONS.length) * 100);
+      const bar = document.getElementById('progress-bar');
+      const txt = document.getElementById('progress-text');
+      if (bar) bar.style.width = `${pct}%`;
+      if (txt) txt.textContent = `Виконано: ${done} / ${MAP_QUESTIONS.length}`;
+    }
+
+    function resetTest() {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      isSubmitted = false;
+      remainingSeconds = 20 * 60;
+      timerPaused = false;
+      const btnPause = document.getElementById('btn-pause');
+      if (btnPause) btnPause.textContent = 'Пауза';
+      updateTimerDisplay();
+      startTimer();
+      hideNotice();
+      const res = document.getElementById('results-section');
+      if (res) {
+        res.classList.add('hidden');
+        res.innerHTML = '';
+      }
+      updateProgress();
+      renderNavPills();
+      renderAllCards();
+    }
+
+    function submitMapsTest() {
+      const unanswered = MAP_QUESTIONS.filter((q) => !isAnswered(q)).length;
+      if (unanswered > 0 && !isSubmitted) {
+        showNotice(`Залишилося незаповнених карт: ${unanswered}. Нижче сформовано аналіз за поточними відповідями.`, 'warn');
+      }
+
+      isSubmitted = true;
+      clearInterval(timerInterval);
+
+      const maxTotal = MAP_QUESTIONS.reduce((s, q) => s + getMaxPts(q), 0);
+      const earnedTotal = MAP_QUESTIONS.reduce((s, q) => s + getEarnedPts(q), 0);
+      const pct = Math.round((earnedTotal / maxTotal) * 100);
+
+      const weakMaps = MAP_QUESTIONS.filter((q) => getEarnedPts(q) < getMaxPts(q));
+      const strongMaps = MAP_QUESTIONS.filter((q) => getEarnedPts(q) === getMaxPts(q));
+
+      const resultsEl = document.getElementById('results-section');
+      if (resultsEl) {
+        resultsEl.innerHTML = `
+          <div class="rounded-3xl bg-card border-2 border-olive/40 p-5 sm:p-7 shadow-soft space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-borderWarm pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-olive">Аналіз роботи з картами · @hist.viktoria</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-forest mt-1">Результати картографічного практикуму</h2>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="px-4 py-3 rounded-2xl bg-parchment border border-borderWarm text-center">
+                  <div class="text-[11px] font-bold uppercase text-muted">Бали</div>
+                  <div class="text-2xl font-extrabold text-forest tabular-nums">${earnedTotal} / ${maxTotal}</div>
+                </div>
+                <div class="px-4 py-3 rounded-2xl bg-forest text-card text-center">
+                  <div class="text-[11px] font-bold uppercase text-parchment/80">Точність</div>
+                  <div class="text-2xl font-extrabold tabular-nums">${pct}%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-terracotta">
+                На які карти звернути увагу при повторенні
+              </h3>
+              ${
+                weakMaps.length > 0
+                  ? `<ul class="space-y-2">
+                      ${weakMaps
+                        .map(
+                          (wm) => `
+                        <li class="p-3 rounded-2xl bg-parchment border border-borderWarm text-xs sm:text-sm">
+                          <strong class="text-forest">Карта №${wm.id}:</strong>
+                          <span class="text-muted">${wm.focusArea}</span>
+                        </li>`
+                        )
+                        .join('')}
+                    </ul>`
+                  : `<p class="text-sm font-semibold text-olive">Бездоганний результат! Учень вільно читає всі 15 історичних карт.</p>`
+              }
+            </div>
+
+            ${
+              strongMaps.length > 0
+                ? `<div class="text-xs text-muted">
+                    <strong class="text-forest">Правильно розпізнані карти:</strong>
+                    ${strongMaps.map((s) => `Карта №${s.id}`).join(', ')}.
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+        resultsEl.classList.remove('hidden');
+        resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      renderNavPills();
+      renderAllCards();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      startTimer();
+      updateProgress();
+      renderNavPills();
+      renderAllCards();
+    });
+  </script>
+</body>
+</html>
